@@ -177,3 +177,8 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--lavande); o
   .infos { grid-template-columns: 1fr; gap: 2px 0; }
   .infos dd { margin-bottom: 8px; }
 }
+
+/* ---------- Chargement entre deux onglets ---------- */
+.chargement { position: fixed; top: 0; left: 0; right: 0; height: 3px; overflow: hidden; z-index: 50; }
+.chargement-barre { height: 100%; width: 40%; background: var(--violet); animation: chargement 1s ease-in-out infinite; }
+@keyframes chargement { from { transform: translateX(-100%); } to { transform: translateX(260%); } }

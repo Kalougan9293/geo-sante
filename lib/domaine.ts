@@ -47,6 +47,9 @@ export type ReglageBilan = {
   nb_relances: number;
 };
 
+// Pour le moment, une seule grille de tarifs et de réglages pour tous les clients.
+export const SEGMENT_UNIQUE: Segment = "medecine_douce";
+
 export const SEGMENTS: Record<Segment, string> = {
   esthetique: "Esthétique",
   medecine_douce: "Médecine douce",

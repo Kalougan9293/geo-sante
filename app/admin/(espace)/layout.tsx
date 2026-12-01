@@ -8,8 +8,11 @@ export const dynamic = "force-dynamic";
 
 export default async function EspaceAdmin({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/admin/login");
+  // Jeton vérifié localement (clés asymétriques) : pas d'aller-retour vers Supabase Auth.
+  const { data: auth } = await supabase.auth.getClaims();
+  const claims = auth?.claims;
+  if (!claims) redirect("/admin/login");
+  const email = typeof claims.email === "string" ? claims.email : "";
 
   const { data: estAdmin } = await supabase.rpc("is_admin");
   if (!estAdmin) {
@@ -31,7 +34,7 @@ export default async function EspaceAdmin({ children }: { children: React.ReactN
         </a>
         <Menu />
         <div className="bas">
-          {user.email}
+          {email}
           <form action={seDeconnecter}><button type="submit">Se déconnecter</button></form>
         </div>
       </aside>

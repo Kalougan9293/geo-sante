@@ -27,10 +27,10 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  // Vérifie le jeton auprès de Supabase et rafraîchit la session si besoin.
-  const { data } = await supabase.auth.getUser();
+  // Vérifie la signature du jeton localement (clés asymétriques) et rafraîchit la session si besoin.
+  const { data } = await supabase.auth.getClaims();
 
-  if (!data.user && !estLogin) {
+  if (!data?.claims && !estLogin) {
     const login = new URL("/admin/login", request.url);
     return NextResponse.redirect(login);
   }
