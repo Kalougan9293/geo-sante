@@ -116,6 +116,7 @@ td.fleche a:hover { background: var(--lavande-ligne); }
 .form-grille.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .champ { display: flex; flex-direction: column; gap: 6px; }
 .champ.large { grid-column: 1 / -1; }
+.champ.double { grid-column: span 2; }
 .champ label, .champ .label { font-weight: 600; font-size: 13px; color: var(--marine); }
 .champ small { color: var(--texte-3); font-size: 12px; }
 input, select, textarea {
@@ -131,8 +132,8 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--lavande); o
 .succes { background: var(--vert-pale); color: var(--vert); padding: 10px 14px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
 
 /* ---------- Fiche client ---------- */
-.fiche { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
-.infos { display: grid; grid-template-columns: 170px 1fr; gap: 10px 16px; font-size: 14px; }
+.fiche { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+.infos { display: grid; grid-template-columns: minmax(110px, 34%) minmax(0, 1fr); gap: 10px 16px; font-size: 14px; }
 .infos dt { color: var(--texte-3); }
 .infos dd { color: var(--marine); word-break: break-word; }
 .emplacement { border: 1px dashed var(--lavande); background: var(--lavande-pale); border-radius: var(--rayon); padding: 16px 18px; }
@@ -141,8 +142,9 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--lavande); o
 .emplacement p { font-size: 13px; color: var(--texte-2); }
 
 /* ---------- Tarifs ---------- */
-.tarifs-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.tarif-ligne { display: grid; grid-template-columns: 1fr 130px 120px; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #EFEBFA; }
+.tarifs-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.tarifs-grille .carte + .carte { margin-top: 0; }
+.tarif-ligne { display: grid; grid-template-columns: minmax(0, 1fr) 130px 110px; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #EFEBFA; }
 .tarif-ligne:last-of-type { border-bottom: 0; }
 .tarif-ligne .total { text-align: right; color: var(--texte-2); font-size: 13px; }
 .prix { position: relative; }
@@ -159,7 +161,13 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--lavande); o
 .connexion form { display: flex; flex-direction: column; gap: 14px; }
 .vide-page { min-height: 100vh; display: grid; place-content: center; text-align: center; gap: 12px; }
 
+@media (max-width: 1200px) {
+  .fiche, .tarifs-grille { grid-template-columns: 1fr; }
+  .form-grille.trois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 900px) {
+  .champ.double { grid-column: auto; }
   .adm { grid-template-columns: 1fr; }
   .menu { position: static; height: auto; flex-direction: row; flex-wrap: wrap; padding: 12px; }
   .menu-logo { padding: 0 8px 0 0; width: 100%; }

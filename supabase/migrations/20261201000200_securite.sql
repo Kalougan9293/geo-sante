@@ -6,7 +6,7 @@
 
 -- Jamais de suppression définitive d'un client, d'un bilan ou d'une requête
 create or replace function public.interdire_suppression()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = '' as $$
 begin
   raise exception 'Suppression interdite sur % : archiver plutôt que supprimer.', tg_table_name
     using errcode = 'P0001';
@@ -21,7 +21,7 @@ create trigger requetes_pas_de_suppression before delete on public.requetes
 
 -- Une réponse brute enregistrée ne peut plus être modifiée
 create or replace function public.figer_reponse_brute()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = '' as $$
 begin
   if old.reponse_brute is not null and (
        new.reponse_brute is distinct from old.reponse_brute or
@@ -40,7 +40,7 @@ create trigger requetes_reponse_figee before update on public.requetes
 
 -- Un jeu de questions validé est figé (nouvelle version = nouvelle base de comparaison)
 create or replace function public.question_set_transition()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = '' as $$
 begin
   if old.statut = 'valide' then
     if new.statut <> 'valide' or new.version <> old.version or new.client_id <> old.client_id then
@@ -55,7 +55,7 @@ create trigger question_sets_transition before update on public.question_sets
   for each row execute function public.question_set_transition();
 
 create or replace function public.question_set_pas_de_suppression_si_valide()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = '' as $$
 begin
   if old.statut = 'valide' then
     raise exception 'Un jeu de questions validé ne peut pas être supprimé.' using errcode = 'P0001';
@@ -66,7 +66,7 @@ create trigger question_sets_suppression before delete on public.question_sets
   for each row execute function public.question_set_pas_de_suppression_si_valide();
 
 create or replace function public.questions_jeu_modifiable()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = '' as $$
 declare
   s text;
 begin
@@ -89,6 +89,11 @@ create trigger questions_jeu_modifiable before insert or update or delete on pub
 -- ---------------------------------------------------------------------------
 -- RLS : seul l'administrateur connecté lit et écrit
 -- ---------------------------------------------------------------------------
+-- Fonctions du schéma : chemin de recherche figé
+alter function public.set_updated_at() set search_path = '';
+alter function public.ia_valide(text) set search_path = '';
+alter function public.tarifs_calcul_total() set search_path = '';
+
 create or replace function public.is_admin()
 returns boolean
 language sql stable security definer
@@ -96,7 +101,7 @@ set search_path = ''
 as $$
   select exists (select 1 from public.admins where user_id = (select auth.uid()))
 $$;
-revoke all on function public.is_admin() from public;
+revoke all on function public.is_admin() from public, anon;
 grant execute on function public.is_admin() to authenticated;
 
 alter table public.admins enable row level security;

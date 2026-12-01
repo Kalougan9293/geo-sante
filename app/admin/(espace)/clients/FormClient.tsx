@@ -112,7 +112,7 @@ export default function FormClient({ action, client, annuler }: Props) {
             <label htmlFor="date_debut">Date de début</label>
             <input id="date_debut" name="date_debut" type="date" defaultValue={c?.date_debut ?? ""} />
           </div>
-          <div className="champ">
+          <div className="champ double">
             <span className="label">Mesure mensuelle</span>
             <div className="groupe-mesure">
               <select name="mesure_rang" aria-label="Rang dans le mois" defaultValue={c?.mesure_rang ?? ""}>
