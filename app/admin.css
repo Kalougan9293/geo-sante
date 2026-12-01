@@ -37,7 +37,7 @@ h1 { font-size: 24px; font-weight: 800; }
 h2 { font-size: 17px; font-weight: 700; }
 
 /* ---------- Mise en page ---------- */
-.adm { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+.adm { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
 .menu {
   background: var(--marine);
   color: var(--blanc);
@@ -90,7 +90,7 @@ th { text-align: left; font-weight: 600; font-size: 12px; text-transform: upperc
 td { padding: 12px 14px; border-bottom: 1px solid #EFEBFA; vertical-align: middle; }
 tr:last-child td { border-bottom: 0; }
 tbody tr.cliquable:hover { background: var(--lavande-pale); }
-td.nom { font-weight: 600; }
+td.nom { font-weight: 600; white-space: nowrap; }
 td.vide, .muet { color: var(--texte-3); }
 td.fleche a { display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none; color: var(--violet); font-size: 18px; }
 td.fleche a:hover { background: var(--lavande-ligne); }
