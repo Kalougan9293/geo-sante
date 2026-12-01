@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import {
-  SEGMENTS, STATUTS, formatDate, formuleDuree, nomComplet, prochaineMesure, type Client,
+  STATUTS, formatDate, formuleDuree, nomComplet, prochaineMesure, type Client,
 } from "@/lib/domaine";
 
 export const metadata: Metadata = { title: "Clients" };
@@ -62,7 +62,6 @@ export default async function PageClients({ searchParams }: { searchParams: Prom
                 <th>Cabinet</th>
                 <th>Spécialité</th>
                 <th>Ville</th>
-                <th>Segment</th>
                 <th>Formule</th>
                 <th>Statut</th>
                 <th>1er résultat</th>
@@ -80,7 +79,6 @@ export default async function PageClients({ searchParams }: { searchParams: Prom
                     <td>{c.cabinet ?? <span className="muet">—</span>}</td>
                     <td>{c.specialites[0] ?? <span className="muet">—</span>}{c.specialites.length > 1 && <span className="muet"> +{c.specialites.length - 1}</span>}</td>
                     <td>{[c.ville, c.zone].filter(Boolean).join(" · ") || <span className="muet">—</span>}</td>
-                    <td><span className={`pastille ${c.segment}`}>{SEGMENTS[c.segment]}</span></td>
                     <td>{formuleDuree(c)}</td>
                     <td>
                       {c.archived_at

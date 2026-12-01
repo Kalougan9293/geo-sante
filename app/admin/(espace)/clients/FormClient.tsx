@@ -24,13 +24,6 @@ export default function FormClient({ action, client, annuler }: Props) {
         <h2>Identité</h2>
         <div className="form-grille trois">
           <div className="champ">
-            <label htmlFor="titre">Titre</label>
-            <select id="titre" name="titre" defaultValue={c?.titre ?? ""}>
-              <option value="">Aucun</option>
-              <option value="Dr">Dr</option>
-            </select>
-          </div>
-          <div className="champ">
             <label htmlFor="prenom">Prénom</label>
             <input id="prenom" name="prenom" defaultValue={c?.prenom ?? ""} />
           </div>
@@ -77,13 +70,6 @@ export default function FormClient({ action, client, annuler }: Props) {
       <div className="carte">
         <h2>Offre et suivi</h2>
         <div className="form-grille trois">
-          <div className="champ">
-            <label htmlFor="segment">Segment *</label>
-            <select id="segment" name="segment" required defaultValue={c?.segment ?? "esthetique"}>
-              <option value="esthetique">Esthétique</option>
-              <option value="medecine_douce">Médecine douce</option>
-            </select>
-          </div>
           <div className="champ">
             <label htmlFor="formule">Formule *</label>
             <select id="formule" name="formule" required value={formule} onChange={(e) => setFormule(e.target.value as Formule)}>

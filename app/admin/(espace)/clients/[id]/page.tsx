@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import {
-  SEGMENTS, STATUTS, formatDate, formuleDuree, libelleMesure, nomComplet, prochaineMesure, type Client,
+  STATUTS, formatDate, formuleDuree, libelleMesure, nomComplet, prochaineMesure, type Client,
 } from "@/lib/domaine";
 import { archiverClient } from "../actions";
 
@@ -37,7 +37,6 @@ export default async function FicheClient({ params }: { params: Promise<{ id: st
     ["Téléphone", c.telephone && <a href={`tel:${c.telephone.replace(/\s/g, "")}`}>{c.telephone}</a>],
   ];
   const offre: [string, React.ReactNode][] = [
-    ["Segment", SEGMENTS[c.segment]],
     ["Formule", formuleDuree(c)],
     ["Statut", STATUTS[c.statut]],
     ["Date de début", c.date_debut ? formatDate(c.date_debut) : null],

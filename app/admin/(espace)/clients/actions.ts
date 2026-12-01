@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { SEGMENT_UNIQUE } from "@/lib/domaine";
 
 export type EtatForm = { erreur?: string };
 
@@ -14,9 +15,6 @@ const texte = (f: FormData, k: string) => {
 function lireClient(f: FormData) {
   const nom = texte(f, "nom");
   if (!nom) return { erreur: "Le nom est obligatoire." } as const;
-
-  const segment = texte(f, "segment");
-  if (segment !== "esthetique" && segment !== "medecine_douce") return { erreur: "Choisissez un segment." } as const;
 
   const formule = texte(f, "formule");
   if (formule !== "diagnostic" && formule !== "abonnement") return { erreur: "Choisissez une formule." } as const;
@@ -49,7 +47,6 @@ function lireClient(f: FormData) {
 
   return {
     donnees: {
-      titre: texte(f, "titre") === "Dr" ? "Dr" : null,
       prenom: texte(f, "prenom"),
       nom,
       cabinet: texte(f, "cabinet"),
@@ -60,7 +57,6 @@ function lireClient(f: FormData) {
       specialites,
       ville: texte(f, "ville"),
       zone: texte(f, "zone"),
-      segment,
       formule,
       duree_mois,
       date_debut: texte(f, "date_debut"),
@@ -77,7 +73,12 @@ export async function creerClient(_: EtatForm, f: FormData): Promise<EtatForm> {
   const lu = lireClient(f);
   if ("erreur" in lu) return { erreur: lu.erreur };
   const supabase = await createClient();
-  const { data, error } = await supabase.from("clients").insert(lu.donnees).select("id").single();
+  // Un seul segment pour le moment : attribué automatiquement à la création.
+  const { data, error } = await supabase
+    .from("clients")
+    .insert({ ...lu.donnees, segment: SEGMENT_UNIQUE })
+    .select("id")
+    .single();
   if (error) return { erreur: `Enregistrement impossible : ${error.message}` };
   revalidatePath("/admin/clients");
   redirect(`/admin/clients/${data.id}`);
