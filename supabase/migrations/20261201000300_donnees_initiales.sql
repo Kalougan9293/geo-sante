@@ -14,5 +14,5 @@ on conflict (segment, formule, duree_mois) do nothing;
 
 insert into public.reglages_bilan (segment, nb_questions, nb_formulations, nb_relances) values
   ('esthetique',     30, 3, 3),
-  ('medecine_douce', 20, 2, 2)
+  ('medecine_douce', 20, 3, 2)
 on conflict (segment) do nothing;

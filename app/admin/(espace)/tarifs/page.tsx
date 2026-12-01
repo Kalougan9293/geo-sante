@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { SEGMENT_UNIQUE, euros, type ReglageBilan, type Tarif } from "@/lib/domaine";
 import { enregistrerReglages, enregistrerTarifs } from "./actions";
+import ChampsReglages from "./ChampsReglages";
 
 export const metadata: Metadata = { title: "Tarifs" };
 
@@ -74,20 +75,14 @@ export default async function PageTarifs({
           <p className="muet" style={{ marginBottom: 14, fontSize: 14 }}>
             Pré-remplis à la création d&apos;un bilan, et modifiables avant chaque lancement.
           </p>
-          <div className="form-grille trois">
-            {(
-              [
-                ["questions", "Questions"],
-                ["formulations", "Formulations"],
-                ["relances", "Relances"],
-              ] as const
-            ).map(([k, lib]) => (
-              <div className="champ" key={k}>
-                <label htmlFor={`nb_${k}`}>{lib}</label>
-                <input id={`nb_${k}`} name={k} type="number" min={1} step={1} required defaultValue={r ? r[`nb_${k}`] : ""} />
-              </div>
-            ))}
-          </div>
+          <ChampsReglages
+            key={r ? `${r.nb_questions}-${r.nb_formulations}-${r.nb_relances}` : "vide"}
+            initial={{
+              questions: r?.nb_questions ?? 20,
+              formulations: r?.nb_formulations ?? 3,
+              relances: r?.nb_relances ?? 2,
+            }}
+          />
         </div>
         <div className="actions-form">
           <button className="btn" type="submit">Enregistrer les réglages</button>

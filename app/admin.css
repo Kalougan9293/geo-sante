@@ -182,3 +182,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--lavande); o
 .chargement { position: fixed; top: 0; left: 0; right: 0; height: 3px; overflow: hidden; z-index: 50; }
 .chargement-barre { height: 100%; width: 40%; background: var(--violet); animation: chargement 1s ease-in-out infinite; }
 @keyframes chargement { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+
+/* ---------- Total d'un bilan (réglages) ---------- */
+.total-bilan { margin-top: 16px; padding: 12px 14px; border-radius: 8px; background: var(--lavande-pale); display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+.total-bilan b { color: var(--violet-2); }
