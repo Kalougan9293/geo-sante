@@ -149,3 +149,42 @@ export function euros(n: number | null) {
   if (n === null || n === undefined) return "—";
   return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 2 }).format(n);
 }
+
+// ---------------------------------------------------------------------------
+// Bilans
+// ---------------------------------------------------------------------------
+export type TypeBilan = "flash" | "diagnostic" | "mensuel";
+export type StatutBilan = "brouillon" | "pret" | "en_cours" | "termine" | "erreur";
+
+export const TYPES_BILAN: Record<TypeBilan, string> = {
+  flash: "Flash (prospect)",
+  diagnostic: "Diagnostic",
+  mensuel: "Mensuel",
+};
+
+export const STATUTS_BILAN: Record<StatutBilan, string> = {
+  brouillon: "Brouillon",
+  pret: "Prêt",
+  en_cours: "En cours",
+  termine: "Terminé",
+  erreur: "Erreur",
+};
+
+export type Bilan = {
+  id: string;
+  client_id: string;
+  question_set_id: string;
+  type: TypeBilan;
+  statut: StatutBilan;
+  ias: string[];
+  nb_questions: number;
+  nb_formulations: number;
+  nb_relances: number;
+  cout_estime: number | null;
+  cout_reel: number | null;
+  question_ids: string[];
+  est_test: boolean;
+  lance_at: string | null;
+  termine_at: string | null;
+  created_at: string;
+};
