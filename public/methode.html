@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Méthode GEO Santé : diagnostic, corrections, suivi et formules</title>
-<meta name="description" content="Comment GEO Santé mesure votre visibilité dans les IA : 30 questions de patients posées à 6 IA sous plusieurs formulations, un score sur 20 fondé sur la fréquence de citation, une prescription, un suivi et 3 formules.">
+<meta name="description" content="Comment GEO Santé mesure votre visibilité dans les IA : 30 questions de patients posées à 6 IA sous plusieurs formulations, un score sur 20 fondé sur la fréquence de citation, une prescription et un suivi mensuel.">
 <link rel="canonical" href="https://geo-sante.vercel.app/methode">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://geo-sante.vercel.app/methode">
@@ -88,7 +88,7 @@ h1,h2,h3{font-family:var(--titre);letter-spacing:-.02em;line-height:1.15}
 .prio.urgent{background:#FDE7EB;color:#C42F4B}
 
 .formules{display:grid;gap:18px;margin-top:28px}
-@media (min-width:920px){.formules{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:920px){.formules{grid-template-columns:repeat(3,1fr)}.formules.deux{grid-template-columns:repeat(2,1fr);max-width:860px}}
 .formule{border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;background:#fff;box-shadow:inset 0 0 0 2px var(--lavande-ligne)}
 .formule.fonce{background:var(--marine);color:#fff;box-shadow:0 30px 60px -30px rgba(117,80,204,.7)}
 .formule h3{font-weight:800;font-size:26px}
@@ -136,8 +136,8 @@ footer a{text-decoration:none}
     {"@type": "Question", "name": "Puis-je choisir les questions posées aux IA ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Nous vous soumettons la liste des 30 questions avant de lancer le diagnostic, et vos suggestions sont intégrées."}},
     {"@type": "Question", "name": "Garantissez-vous que l'IA me citera ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Personne ne contrôle la réponse d'une IA. Notre engagement porte sur la méthode et la mesure : nous travaillons votre visibilité et nous vous montrons, chiffres à l'appui, comment elle évolue."}},
     {"@type": "Question", "name": "Pourquoi poser chaque question plusieurs fois ?", "acceptedAnswer": {"@type": "Answer", "text": "Une IA ne répond jamais deux fois pareil. En posant chaque question sous plusieurs formulations, plusieurs fois, à chaque IA, le score reflète la fréquence à laquelle vous êtes cité et non une réponse isolée."}},
-    {"@type": "Question", "name": "L'exclusivité s'applique-t-elle à toutes les formules ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L'exclusivité (une ville, une spécialité, un seul cabinet accompagné) est réservée à la formule Accompagnement."}},
-    {"@type": "Question", "name": "Faut-il s'engager dans la durée ?", "acceptedAnswer": {"@type": "Answer", "text": "Le Diagnostic est ponctuel, sans engagement. Le Suivi et l'Accompagnement se prennent sur 3 ou 6 mois, avec un tarif mensuel plus bas sur 6 mois."}}
+    {"@type": "Question", "name": "L'exclusivité s'applique-t-elle à toutes les formules ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L'exclusivité (une ville, une spécialité, un seul cabinet accompagné) est incluse uniquement dans l'abonnement de 12 mois."}},
+    {"@type": "Question", "name": "Faut-il s'engager dans la durée ?", "acceptedAnswer": {"@type": "Answer", "text": "Le Diagnostic est ponctuel, sans engagement. L'abonnement se prend sur 3, 6 ou 12 mois : plus la durée est longue, plus le tarif mensuel est bas."}}
   ]
 }
 </script>
@@ -260,10 +260,10 @@ footer a{text-decoration:none}
   <section class="bloc" id="formules">
     <div class="wrap">
       <div class="etroit" style="width:100%;max-width:760px;margin:0">
-        <h2>Quelles sont les 3 formules&#8239;?</h2>
+        <h2>Quelles sont les formules&#8239;?</h2>
         <p>Prix de lancement, réservés aux premiers cabinets.</p>
       </div>
-      <div class="formules">
+      <div class="formules deux">
         <div class="formule">
           <span class="lanc">Prix lancement</span>
           <h3>Diagnostic</h3>
@@ -274,38 +274,23 @@ footer a{text-decoration:none}
             <li>Concurrents cités et sources citées par l'IA</li>
             <li>Rapport complet et prescription classée par impact</li>
           </ul>
-          <s>790&nbsp;€</s>
-          <div class="prix">590&nbsp;€ <small>HT</small></div>
+          <div class="prix">149&nbsp;€ <small>HT</small></div>
           <p class="note">Paiement unique.</p>
           <a href="https://wa.me/33662622886?text=Bonjour%2C%20je%20souhaite%20le%20Diagnostic%20GEO%20Sant%C3%A9%20pour%20mon%20cabinet." class="btn btn-marine" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Demander mon diagnostic</a>
         </div>
-        <div class="formule">
-          <span class="lanc">Prix lancement</span>
-          <h3>Suivi</h3>
-          <p class="rythme">1 bilan par mois, sur 3 ou 6 mois. Vous appliquez.</p>
+        <div class="formule fonce">
+          <span class="lanc">Recommandé · Prix lancement</span>
+          <h3>Abonnement</h3>
+          <p class="rythme">1 bilan par mois, sur 3, 6 ou 12 mois. Vous appliquez.</p>
           <ul>
             <li>Les mêmes questions remesurées chaque mois, dans les mêmes conditions</li>
             <li>Rapport comparatif&#8239;: score avant et après, questions gagnées ou perdues</li>
             <li>Mouvements de vos concurrents</li>
+            <li>Sur 12 mois&#8239;: exclusivité incluse (une ville, une spécialité, un seul cabinet accompagné)</li>
           </ul>
-          <s>390&nbsp;€/mois</s>
-          <div class="prix">290&nbsp;€ <small>HT/mois</small></div>
-          <p class="note">Sur 3 mois, soit 870&nbsp;€&nbsp;HT.<br>Sur 6 mois&#8239;: 260&nbsp;€&nbsp;HT/mois, soit 1&nbsp;560&nbsp;€&nbsp;HT.</p>
-          <a href="https://wa.me/33662622886?text=Bonjour%2C%20je%20souhaite%20le%20Suivi%20GEO%20Sant%C3%A9%20pour%20mon%20cabinet." class="btn btn-marine" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Demander le suivi</a>
-        </div>
-        <div class="formule fonce">
-          <span class="lanc">Recommandé · Prix lancement</span>
-          <h3>Accompagnement</h3>
-          <p class="rythme">1 bilan par mois, sur 3 ou 6 mois. Nous préparons, vous validez.</p>
-          <ul>
-            <li>Le suivi complet, remesuré chaque mois</li>
-            <li>Les actions préparées par nos soins chaque semaine, publiées avec votre accord</li>
-            <li>Exclusivité&#8239;: une ville, une spécialité, un seul cabinet accompagné</li>
-          </ul>
-          <s>1&nbsp;490&nbsp;€/mois</s>
-          <div class="prix">990&nbsp;€ <small>HT/mois</small></div>
-          <p class="note">Sur 3 mois, soit 2&nbsp;970&nbsp;€&nbsp;HT.<br>Sur 6 mois&#8239;: 890&nbsp;€&nbsp;HT/mois, soit 5&nbsp;340&nbsp;€&nbsp;HT.</p>
-          <a href="https://wa.me/33662622886?text=Bonjour%2C%20je%20souhaite%20l%E2%80%99Accompagnement%20GEO%20Sant%C3%A9%20pour%20mon%20cabinet." class="btn btn-violet" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Réserver mon exclusivité</a>
+          <div class="prix">dès 99&nbsp;€ <small>HT/mois</small></div>
+          <p class="note">3 mois&#8239;: 149&nbsp;€&nbsp;HT/mois, soit 447&nbsp;€&nbsp;HT.<br>6 mois&#8239;: 129&nbsp;€&nbsp;HT/mois, soit 774&nbsp;€&nbsp;HT.<br>12 mois&#8239;: 99&nbsp;€&nbsp;HT/mois, soit 1&nbsp;188&nbsp;€&nbsp;HT, exclusivité incluse.</p>
+          <a href="https://wa.me/33662622886?text=Bonjour%2C%20je%20souhaite%20l%E2%80%99abonnement%20GEO%20Sant%C3%A9%20pour%20mon%20cabinet." class="btn btn-violet" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Demander l'abonnement</a>
         </div>
       </div>
     </div>
@@ -318,8 +303,8 @@ footer a{text-decoration:none}
       <details><summary><span>Puis-je choisir les questions posées aux IA&#8239;?</span><i></i></summary><p>Oui. Nous vous soumettons la liste des 30 questions avant de lancer le diagnostic, et vos suggestions sont intégrées.</p></details>
       <details><summary><span>Garantissez-vous que l'IA me citera&#8239;?</span><i></i></summary><p>Non. Personne ne contrôle la réponse d'une IA. Notre engagement porte sur la méthode et la mesure&#8239;: nous travaillons votre visibilité et nous vous montrons, chiffres à l'appui, comment elle évolue.</p></details>
       <details><summary><span>Pourquoi poser chaque question plusieurs fois&#8239;?</span><i></i></summary><p>Une IA ne répond jamais deux fois pareil. En posant chaque question sous plusieurs formulations, plusieurs fois, à chaque IA, le score reflète la fréquence à laquelle vous êtes cité et non une réponse isolée.</p></details>
-      <details><summary><span>L'exclusivité s'applique-t-elle à toutes les formules&#8239;?</span><i></i></summary><p>Non. L'exclusivité (une ville, une spécialité, un seul cabinet accompagné) est réservée à la formule Accompagnement.</p></details>
-      <details><summary><span>Faut-il s'engager dans la durée&#8239;?</span><i></i></summary><p>Le Diagnostic est ponctuel, sans engagement. Le Suivi et l'Accompagnement se prennent sur 3 ou 6 mois, avec un tarif mensuel plus bas sur 6 mois.</p></details>
+      <details><summary><span>L'exclusivité s'applique-t-elle à toutes les formules&#8239;?</span><i></i></summary><p>Non. L'exclusivité (une ville, une spécialité, un seul cabinet accompagné) est incluse uniquement dans l'abonnement de 12&nbsp;mois.</p></details>
+      <details><summary><span>Faut-il s'engager dans la durée&#8239;?</span><i></i></summary><p>Le Diagnostic est ponctuel, sans engagement. L'abonnement se prend sur 3, 6 ou 12&nbsp;mois&#8239;: plus la durée est longue, plus le tarif mensuel est bas.</p></details>
     </div>
   </section>
 </main>
